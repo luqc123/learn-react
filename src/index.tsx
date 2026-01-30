@@ -5,6 +5,9 @@ import App from './App';
 import reportWebVitals from './reportWebVitals';
 import Compensator from "./Components/Compensator";
 import PatientCard from "./Components/PatientCard";
+import ComponentWithChildren from "./Components/ComponentWithChildren";
+import SimpleButton from "./Components/SimpleButton";
+import SimpleStateComponent from "./Components/ComponentWithState";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -14,6 +17,11 @@ root.render(
       <>
         <Compensator />
         <PatientCard name="John Doe" onPatientSelect={(name) => console.log(name)} />
+          <ComponentWithChildren title="hello,my children">
+              <p>This is children content.</p>
+          </ComponentWithChildren>
+          <SimpleButton title="Click Me" onClick={() => alert("Button Clicked!")} />
+          <SimpleStateComponent/>
       </>
   </React.StrictMode>
 );
