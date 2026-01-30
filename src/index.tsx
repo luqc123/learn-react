@@ -1,13 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
 import reportWebVitals from './reportWebVitals';
 import Compensator from "./Components/Compensator";
 import PatientCard from "./Components/PatientCard";
 import ComponentWithChildren from "./Components/ComponentWithChildren";
 import SimpleButton from "./Components/SimpleButton";
 import SimpleStateComponent from "./Components/ComponentWithState";
+import SimpleCanvas from "./Components/SimpleComponentUseRef";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -22,6 +22,7 @@ root.render(
           </ComponentWithChildren>
           <SimpleButton title="Click Me" onClick={() => alert("Button Clicked!")} />
           <SimpleStateComponent/>
+          <SimpleCanvas/>
       </>
   </React.StrictMode>
 );
