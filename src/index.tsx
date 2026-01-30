@@ -3,13 +3,18 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import Compensator from "./Components/Compensator";
+import PatientCard from "./Components/PatientCard";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
 root.render(
   <React.StrictMode>
-    <App />
+      <>
+        <Compensator />
+        <PatientCard name="John Doe" onPatientSelect={(name) => console.log(name)} />
+      </>
   </React.StrictMode>
 );
 
