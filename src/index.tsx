@@ -8,6 +8,9 @@ import ComponentWithChildren from "./Components/ComponentWithChildren";
 import SimpleButton from "./Components/SimpleButton";
 import SimpleStateComponent from "./Components/ComponentWithState";
 import SimpleCanvas from "./Components/SimpleComponentUseRef";
+import Status from "./Components/Status";
+import {Provider} from "react-redux";
+import {store} from "./store";
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -15,14 +18,9 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
       <>
-        <Compensator />
-        <PatientCard name="John Doe" onPatientSelect={(name) => console.log(name)} />
-          <ComponentWithChildren title="hello,my children">
-              <p>This is children content.</p>
-          </ComponentWithChildren>
-          <SimpleButton title="Click Me" onClick={() => alert("Button Clicked!")} />
-          <SimpleStateComponent/>
-          <SimpleCanvas/>
+          <Provider store={store}>
+              <Status />
+          </Provider>
       </>
   </React.StrictMode>
 );
